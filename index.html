@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation Team — Внедряем ИИ в бизнес</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#b91c1c',
+                        neonlight: '#ef4444',
+                        darkbg: '#0a0a0a',
+                        cards: '#111111',
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; }
+        .neon-glow { text-shadow: 0 0 8px rgba(185, 28, 28, 0.8), 0 0 20px rgba(185, 28, 28, 0.4); }
+        .neon-box { box-shadow: 0 0 15px rgba(185, 28, 28, 0.3), inset 0 0 15px rgba(185, 28, 28, 0.05); }
+        .neon-border { border: 1px solid rgba(185, 28, 28, 0.5); }
+        .neon-line { height: 1px; background: linear-gradient(90deg, transparent, #b91c1c, transparent); }
+        .gradient-text { background: linear-gradient(135deg, #ef4444, #b91c1c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 0 25px rgba(185, 28, 28, 0.4); transition: all 0.3s ease; }
+        @keyframes pulse-neon { 0%, 100% { box-shadow: 0 0 5px rgba(185,28,28,0.3); } 50% { box-shadow: 0 0 20px rgba(185,28,28,0.6); } }
+        .pulse-neon { animation: pulse-neon 2s ease-in-out infinite; }
+        .fade-in { animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        ::selection { background: rgba(185,28,28,0.5); color: white; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 3px; }
+    </style>
+</head>
+<body class="text-gray-300">
+
+    <!-- Навигация -->
+    <nav class="fixed top-0 w-full z-50 bg-darkbg/90 backdrop-blur-md neon-border">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl text-white">AI<span class="text-red-500">·</span>TEAM</div>
+            <div class="hidden md:flex gap-8 text-sm">
+                <a href="#services" class="hover:text-white transition">Услуги</a>
+                <a href="#cases" class="hover:text-white transition">Кейсы</a>
+                <a href="#team" class="hover:text-white transition">Команда</a>
+                <a href="#contact" class="hover:text-white transition">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-4xl text-center fade-in">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full neon-border text-red-400 text-xs font-mono tracking-wider pulse-neon">
+                AI-FIRST РАЗРАБОТКА
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Внедряем <span class="gradient-text neon-glow">ИИ-агентов</span><br>в ваш бизнес
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Команда из двух AI-разработчиков. Автоматизация, чат-боты, RAG-системы, пайплайны — быстро и без переплат за агентство
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://t.me/able_to_piano" target="_blank" class="px-8 py-4 bg-red-700 hover:bg-red-600 text-white font-bold rounded-lg transition-all neon-box">
+                    Обсудить проект →
+                </a>
+                <a href="#cases" class="px-8 py-4 neon-border text-gray-300 hover:text-white hover:border-red-500 rounded-lg transition-all">
+                    Смотреть кейсы
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line max-w-4xl mx-auto"></div>
+
+    <!-- Услуги -->
+    <section id="services" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Что мы <span class="gradient-text">делаем</span></h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Полный цикл AI-решений для бизнеса — от идеи до рабочего продукта</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Карточка 1 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-3xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold text-white mb-3">AI-чатботы</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Telegram-боты с LLM, памятью и инструментами. Агент, который понимает контекст и выполняет задачи, а не просто отвечает на вопросы</p>
+                </div>
+                <!-- Карточка 2 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Автоматизация процессов</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Пайплайны от сбора данных до интеграций. Мониторинг, парсинг, анализ — всё работает без человека 24/7</p>
+                </div>
+                <!-- Карточка 3 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-3xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold text-white mb-3">RAG-системы</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Поиск по документам, базам знаний, регламентам. Загрузите информацию — AI будет отвечать как ваш лучший специалист</p>
+                </div>
+                <!-- Карточка 4 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-3xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Генерация контента</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Автоматическая генерация изображений, текстов, видео через ComfyUI и AI-пайплайны. Контент для маркетинга на лету</p>
+                </div>
+                <!-- Карточка 5 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Анализ данных</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Транскрибация встреч, анализ звонков, отчёты для РОП. AI разбирает каждое взаимодействие и даёт конкретные рекомендации</p>
+                </div>
+                <!-- Карточка 6 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-3xl mb-4">🌐</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Лендинги и веб</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Быстрые лендинги, SPA, админки. Современный стек, AI-элементы, deploy за день. Работает — значит красиво</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line max-w-4xl mx-auto"></div>
+
+    <!-- Кейсы -->
+    <section id="cases" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Наши <span class="gradient-text">кейсы</span></h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Реальные проекты, которые работают</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Кейс 1 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-xs font-mono text-red-400 mb-3">TELEGRAM · TELETHON · LLM</div>
+                    <h3 class="text-xl font-bold text-white mb-3">AI-анализатор sales-встреч</h3>
+                    <div class="space-y-3 text-sm">
+                        <div><span class="text-gray-500">Проблема:</span> <span class="text-gray-300">РОП тратит 2-3 часа в день на разбор записей встреч</span></div>
+                        <div><span class="text-gray-500">Решение:</span> <span class="text-gray-300">Пайплайн: видео из группы → Groq Whisper → LLM-анализ по скрипту → готовый отчёт за 2 минуты</span></div>
+                        <div><span class="text-gray-500">Стек:</span> <span class="text-gray-300 font-mono">Telethon · ffmpeg · Groq Whisper · OpenRouter · Local Bot API</span></div>
+                    </div>
+                </div>
+                <!-- Кейс 2 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-xs font-mono text-red-400 mb-3">RAG · FASTAPI · VECTOR SEARCH</div>
+                    <h3 class="text-xl font-bold text-white mb-3">RAG-система для базы знаний</h3>
+                    <div class="space-y-3 text-sm">
+                        <div><span class="text-gray-500">Проблема:</span> <span class="text-gray-300">Документы и регламенты разбросаны, поиск занимает часы</span></div>
+                        <div><span class="text-gray-500">Решение:</span> <span class="text-gray-300">Векторный поиск по документам с точными ответами на вопросы. Контекст из документов, не из головы AI</span></div>
+                        <div><span class="text-gray-500">Стек:</span> <span class="text-gray-300 font-mono">FastAPI · ChromaDB · Embeddings · LLM API</span></div>
+                    </div>
+                </div>
+                <!-- Кейс 3 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-xs font-mono text-red-400 mb-3">MONITORING · AUTOMATION</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Мониторинг вакансий и заказов</h3>
+                    <div class="space-y-3 text-sm">
+                        <div><span class="text-gray-500">Проблема:</span> <span class="text-gray-300">Ручной поиск вакансий и заказов на 10+ площадках</span></div>
+                        <div><span class="text-gray-500">Решение:</span> <span class="text-gray-300">Автоматический сбор HH/Kwork → AI-фильтрация релевантности → мгновенные уведомления в Telegram</span></div>
+                        <div><span class="text-gray-500">Стек:</span> <span class="text-gray-300 font-mono">Python · HTTP · LLM · Telegram Bot API · systemd timers</span></div>
+                    </div>
+                </div>
+                <!-- Кейс 4 -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="text-xs font-mono text-red-400 mb-3">AI AGENT · LLM · TOOLS</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Telegram-бот с памятью и инструментами</h3>
+                    <div class="space-y-3 text-sm">
+                        <div><span class="text-gray-500">Проблема:</span> <span class="text-gray-300">Боты забывают контекст, не умеют работать с файлами и внешними API</span></div>
+                        <div><span class="text-gray-500">Решение:</span> <span class="text-gray-300">Полноценный агент с памятью, доступом к календарю, почте, файлам и внешним сервисам</span></div>
+                        <div><span class="text-gray-500">Стек:</span> <span class="text-gray-300 font-mono">OpenClaw · LLM · Memory System · Tools API</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line max-w-4xl mx-auto"></div>
+
+    <!-- Команда -->
+    <section id="team" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Наша <span class="gradient-text">команда</span></h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Два AI-разработчика с разными компетенциями — закрываем полный цикл</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Валерий -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="w-16 h-16 rounded-full bg-red-900/50 flex items-center justify-center text-2xl mb-6 mx-auto md:mx-0">🛠️</div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Валерий</h3>
+                    <div class="text-red-400 text-sm font-mono mb-4">BACKEND · AI-АГЕНТЫ · АВТОМАТИЗАЦИЯ</div>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Backend-разработка, Telegram-боты, RAG-системы, пайплайны, LLM-интеграции. Строит системы, которые работают без человека.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">Python</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">FastAPI</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">LLM APIs</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">AI Agents</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">RAG</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">Telethon</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">Docker</span>
+                    </div>
+                </div>
+                <!-- Илья -->
+                <div class="bg-cards p-8 rounded-xl neon-border card-hover">
+                    <div class="w-16 h-16 rounded-full bg-red-900/50 flex items-center justify-center text-2xl mb-6 mx-auto md:mx-0">🎨</div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Илья</h3>
+                    <div class="text-red-400 text-sm font-mono mb-4">DESIGN · GEN-AI · ЛЕНДИНГИ</div>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">ComfyUI, генерация изображений и видео, дизайн интерфейсов, лендинги, визуальный контент. Создаёт то, что красиво работает.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">ComfyUI</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">RunPod</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">Генерация</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">Дизайн</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">Лендинги</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">LLM</span>
+                        <span class="px-3 py-1 bg-red-900/30 text-red-300 text-xs rounded-full border border-red-800/50">AI Tools</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Общая компетенция -->
+            <div class="mt-12 bg-cards p-8 rounded-xl neon-border text-center">
+                <div class="text-gray-400 text-sm mb-4">ОБЩАЯ ЭКСПЕРТИЗА</div>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <span class="px-4 py-2 bg-red-900/20 text-red-300 rounded-full border border-red-800/50 text-sm">LLM API</span>
+                    <span class="px-4 py-2 bg-red-900/20 text-red-300 rounded-full border border-red-800/50 text-sm">Промпт-инжиниринг</span>
+                    <span class="px-4 py-2 bg-red-900/20 text-red-300 rounded-full border border-red-800/50 text-sm">Агентные системы</span>
+                    <span class="px-4 py-2 bg-red-900/20 text-red-300 rounded-full border border-red-800/50 text-sm">Функциональный коллинг</span>
+                    <span class="px-4 py-2 bg-red-900/20 text-red-300 rounded-full border border-red-800/50 text-sm">OpenRouter / Groq / Anthropic</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line max-w-4xl mx-auto"></div>
+
+    <!-- Подход -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-8">Почему <span class="gradient-text">мы</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI-first скорость</h3>
+                    <p class="text-gray-400 text-sm">Мы используем AI-агентов для разработки. То, что команда делает за неделю, мы делаем за 1-2 дня. Не потому что торопимся — потому что инструменты другие</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Без наценки за агентство</h3>
+                    <p class="text-gray-400 text-sm">Нас двое. Нет менеджеров, аккаунт-менеджеров, HR-ов и офиса с кикером. Вы платите за код и результат, а не за воздух</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Экспертиза в AI</h3>
+                    <p class="text-gray-400 text-sm">Мы не просто ставим API-ключ — мы понимаем ограничения моделей, проектируем системы вокруг них и знаем, где AI справится, а где нужен человек</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="neon-line max-w-4xl mx-auto"></div>
+
+    <!-- CTA -->
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Есть задача?<br><span class="gradient-text">Давайте обсудим</span></h2>
+            <p class="text-xl text-gray-400 mb-10">Расскажите, что хотите автоматизировать или внедрить. Оценим за 24 часа, предложим решение.</p>
+            <a href="https://t.me/able_to_piano" target="_blank" class="inline-block px-12 py-5 bg-red-700 hover:bg-red-600 text-white font-bold text-lg rounded-lg transition-all neon-box pulse-neon">
+                Написать в Telegram →
+            </a>
+            <p class="text-gray-500 text-sm mt-6 font-mono">Бесплатная консультация · Оценка · Без обязательств</p>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="border-t border-gray-800 py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+            <div class="mb-2 md:mb-0">© 2026 AI·TEAM — Валерий & Илья</div>
+            <div class="font-mono text-xs">AI-FIRST DEVELOPMENT</div>
+        </div>
+    </footer>
+
+</body>
+</html>
